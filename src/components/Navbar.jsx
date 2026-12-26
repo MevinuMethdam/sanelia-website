@@ -4,21 +4,18 @@ const Navbar = () => {
     const [active, setActive] = useState('home');
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-    // Mobile menu link click handler
     const handleNavClick = (section) => {
         setActive(section);
-        setIsMobileMenuOpen(false); // Close menu after clicking
+        setIsMobileMenuOpen(false); 
     };
 
     return (
         <nav className="absolute top-0 left-0 w-full px-6 md:px-8 py-6 bg-transparent flex justify-between items-center text-[#8a4e56] font-sans z-50">
 
-            {/* Logo */}
             <div className="text-2xl font-serif font-bold tracking-widest drop-shadow-sm flex-1 z-50 relative">
                 SANÉLIA
             </div>
 
-            {/* Desktop Menu */}
             <ul className="hidden md:flex justify-center space-x-12 flex-1 text-[15px] font-medium tracking-wider">
                 <li>
                     <a
@@ -50,7 +47,6 @@ const Navbar = () => {
                         <span className={`absolute left-0 bottom-0 h-[2px] bg-[#8a4e56] transition-all duration-300 ${active === 'products' ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
                     </a>
                 </li>
-                {/* New Feedback Link */}
                 <li>
                     <a
                         href="#feedback"
@@ -65,7 +61,6 @@ const Navbar = () => {
 
             <div className="hidden md:flex flex-1"></div>
 
-            {/* Mobile Menu Hamburger Button */}
             <button
                 className="md:hidden flex flex-col justify-center items-end w-8 h-8 space-y-1.5 z-50 relative focus:outline-none"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -76,7 +71,6 @@ const Navbar = () => {
                 <span className={`block h-[2px] bg-[#8a4e56] transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'w-6 -rotate-45 -translate-y-2' : 'w-6'}`}></span>
             </button>
 
-            {/* Mobile Menu Full-Screen Overlay */}
             <div className={`fixed inset-0 w-full h-screen bg-white/90 backdrop-blur-lg flex flex-col items-center justify-center transition-all duration-500 ease-in-out z-40 md:hidden ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
                 <ul className="flex flex-col items-center space-y-8 text-lg font-medium tracking-[0.2em] uppercase text-[#8a4e56]">
                     <li>
@@ -106,7 +100,6 @@ const Navbar = () => {
                             Collection
                         </a>
                     </li>
-                    {/* New Feedback Link for Mobile */}
                     <li>
                         <a
                             href="#feedback"
